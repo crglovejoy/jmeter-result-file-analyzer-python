@@ -50,7 +50,7 @@ jobs:
       - name: Run Python Results File Analyzer
         run: python jmeter_result_parser.py jmeter_test_result_parser_config.toml
       - name: Run Python Html Report Analyzer
-        run: python jmeter_html_result_parser.py jmeter_html_test_parser_config.toml
+        run: python jmeter_html_result_parser.py jmeter_html_parser_test_config.toml
       - name: Upload Results & HTML Report
         if: always()
         uses: actions/upload-artifact@v7
