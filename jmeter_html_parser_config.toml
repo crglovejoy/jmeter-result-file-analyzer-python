@@ -1,6 +1,6 @@
 
 ## specify .csv or .jtl files delimited by |
-jmeter_stats_file = "html-report/statistics.json"
+jmeter_stats_file = "html-test-report/statistics.json"
 
 ## The last 3 of these are expected to fail in the analysis
 pass_fail_criteria_json = '''{ "pass_fail_criteria_list": [
