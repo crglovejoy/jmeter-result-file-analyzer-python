@@ -43,12 +43,14 @@ jobs:
           echo "$GITHUB_WORKSPACE/apache-jmeter-5.6.3/bin" >> $GITHUB_PATH
       - name: Execute JMeter Test
         run: |
-          ./apache-jmeter-5.6.3/bin/jmeter -n -t ResultFileGenerator.jmx -l jmeter_test_result.jtl -e -o ./html-report
+          ./apache-jmeter-5.6.3/bin/jmeter -n -t result_file_generator.jmx -l jmeter_test_result.jtl -e -o ./html-report
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run Python Results Analyzer
-        run: python jmeter_result_parser.py jmeter_test_config.toml
+      - name: Run Python Results File Analyzer
+        run: python jmeter_result_parser.py jmeter_test_result_parser_config.toml
+      - name: Run Python Html Report Analyzer
+        run: python jmeter_html_result_parser.py jmeter_html_test_parser_config.toml
       - name: Upload Results & HTML Report
         if: always()
         uses: actions/upload-artifact@v7

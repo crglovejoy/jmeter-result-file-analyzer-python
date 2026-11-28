@@ -6,11 +6,12 @@ jmeter_stats_files = "jmx_results1.csv|jmx_results2.csv"
 ## output will be comma-seperated values (csv) content
 output_summary_file = "summary.csv"
 
-## The last 3 of these are expected to fail in the analysis
+## The last 4 of these are expected to fail in the analysis
 pass_fail_criteria_json = '''{ "pass_fail_criteria_list": [
     {"label": "Snoopy Request", "metric": "avg_elapsed_ms", "operator": "<", "threshold_value": 270.2},
     {"label": "Lucy Request", "metric": "avg_elapsed_ms", "operator": "<", "threshold_value": 20.3},
     {"label": "Linus Request", "metric": "avg_elapsed_ms", "operator": "<", "threshold_value": 99.6},
+    {"label": "Woodstock Request", "metric": "avg_elapsed_ms", "operator": "<", "threshold_value": 99.6},
     {"label": "Lucy Request", "metric": "95th_%_elapsed_ms", "operator": "<", "threshold_value": 5.77}
 ]}'''
 

@@ -131,7 +131,9 @@ class TestPassFailCriteriaCollection(unittest.TestCase):
                 [PassFailCriteria("label1", "metric1", ">", 22.0)]
             )
         )
+        criteria = criteria_collection.pf_criteria_dict["label1_metric1"]
 
+        self.assertFalse(criteria.used)
         self.assertEqual(
             criteria_collection.find_and_execute_pass_fail_criteria_and_return_success(
                 "label1", "metric1", 23.0
@@ -153,6 +155,38 @@ class TestPassFailCriteriaCollection(unittest.TestCase):
                 "label=label1 : metric=metric1 : 21.00 > 22.00 was FALSE\n",
                 "",
             ),
+        )
+
+    def test_unused_criteria_are_reported_until_they_are_executed(self):
+        criteria_collection = PassFailCriteriaCollection.create_and_populate_pf_criteria_collection(
+            PassFailCriteriaList(
+                [
+                    PassFailCriteria("label1", "metric1", ">", 22.0),
+                    PassFailCriteria("label2", "metric2", "<", 23.0),
+                ]
+            )
+        )
+
+        self.assertEqual(
+            criteria_collection.find_unused_criteria_and_return_fail_str_list(),
+            [
+                "Criteria label=label1 : metric=metric1 : operator=>  : "
+                "threshold_value=22.00 was not used\n",
+                "Criteria label=label2 : metric=metric2 : operator=<  : "
+                "threshold_value=23.00 was not used\n",
+            ],
+        )
+
+        criteria_collection.find_and_execute_pass_fail_criteria_and_return_success(
+            "label1", "metric1", 23.0
+        )
+
+        self.assertEqual(
+            criteria_collection.find_unused_criteria_and_return_fail_str_list(),
+            [
+                "Criteria label=label2 : metric=metric2 : operator=<  : "
+                "threshold_value=23.00 was not used\n",
+            ],
         )
 
     def test_find_and_execute_returns_not_found_for_unknown_criteria(self):
