@@ -6,7 +6,6 @@ jmeter_stats_files = "jmeter_test_result.jtl"
 ## output will be comma-seperated values (csv) content
 output_summary_file = "python_analysis_summary.csv"
 
-## The last 3 of these are expected to fail in the analysis
 pass_fail_criteria_json = '''{ "pass_fail_criteria_list": [
     {"label": "Snoopy Request", "metric": "tot_count", "operator": ">", "threshold_value": 280},
     {"label": "Lucy Request", "metric": "avg_elapsed_ms", "operator": "<", "threshold_value": 288.22},

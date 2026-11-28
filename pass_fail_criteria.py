@@ -54,7 +54,7 @@ def equal_to_result(value: float, threshold_value: float) -> bool:
 ################################
 
 class PassFailCriteria:
-    __slots__ = ("__label", "__operator", "__metric", "__threshold_value", "__func")
+    __slots__ = ("__label", "__operator", "__metric", "__threshold_value", "__func", "__used")
 
     __valid_metric_list: list[str] = []
 
@@ -75,6 +75,7 @@ class PassFailCriteria:
         self.__operator = operator.strip()
         self.__metric = metric.strip()
         self.__threshold_value = threshold_value
+        self.__used = False
         if (self.__operator == ">"):
             self.__func = staticmethod(greater_than_result)
         elif (self.__operator == "<"):
@@ -99,6 +100,13 @@ class PassFailCriteria:
     @property
     def metric(self) -> str:
         return self.__metric
+
+    @property
+    def used(self) -> bool:
+        return self.__used
+
+    def set_used(self) -> None:
+        self.__used = True
 
     @staticmethod
     def execute_pass_fail_analysis_and_return_passed_bool(value, passFailCriteria: PassFailCriteria) -> bool:
@@ -152,6 +160,7 @@ class PassFailCriteriaCollection:
 
         if pass_fail_criteria:
             found = True
+            pass_fail_criteria.set_used()
             passed = pass_fail_criteria.execute_pass_fail_analysis_and_return_passed_bool(value, pass_fail_criteria)
             if not passed:
                 fail_str = f"label={label} : metric={metric} : {value:.2f} {pass_fail_criteria.operator} {pass_fail_criteria.threshold_value:.2f} was FALSE\n"
@@ -159,5 +168,14 @@ class PassFailCriteriaCollection:
                 pass_str = f"label={label} : metric={metric} : {value:.2f} {pass_fail_criteria.operator} {pass_fail_criteria.threshold_value:.2f} was TRUE\n"
 
         return found, passed, fail_str, pass_str
-        
-        
+
+
+    def find_unused_criteria_and_return_fail_str_list(self) -> list[str]:
+        fail_msg_list: list[str] = []
+        unused_list: list[PassFailCriteria] = [
+            p for p in self.__pf_criteria_dict.values() if not p.used
+        ]
+        for pf_criteria in unused_list:
+            fail_msg_list.append(f"Criteria label={pf_criteria.label} : metric={pf_criteria.metric} : operator={pf_criteria.operator}  : threshold_value={pf_criteria.threshold_value:.2f} was not used\n")
+
+        return fail_msg_list

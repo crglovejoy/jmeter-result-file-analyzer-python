@@ -188,6 +188,7 @@ class TestJMeterResultParser(unittest.TestCase):
             "",
             "",
         )
+        criteria_collection.find_unused_criteria_and_return_fail_str_list.return_value = []
 
         lines, failures, passes = get_overall_stats_list(
             ["Search"], sample_collection, criteria_collection
@@ -198,6 +199,34 @@ class TestJMeterResultParser(unittest.TestCase):
             "Search,2,1,1,50.00,3.00,30.00,1.25,5.25,3.00,4.00,6.00,8.00\n",
         )
         self.assertEqual(failures, [])
+        self.assertEqual(passes, [])
+        criteria_collection.find_unused_criteria_and_return_fail_str_list.assert_called_once_with()
+
+    def test_overall_stats_reports_criteria_that_did_not_match_any_label(self):
+        PassFailCriteria.set_valid_metric_list(["avg_elapsed_ms"])
+        try:
+            criteria_collection = get_pass_fail_criteria_collection_from_json(
+                '{"pass_fail_criteria_list": ['
+                '{"label": "Missing", "metric": "avg_elapsed_ms", '
+                '"operator": "<", "threshold_value": 22.0}]}'
+            )
+        finally:
+            PassFailCriteria.set_valid_metric_list([])
+
+        sample_collection = Mock()
+        sample_collection.get_overall_rollup_sample.return_value = self.create_rollup()
+
+        _, failures, passes = get_overall_stats_list(
+            ["Search"], sample_collection, criteria_collection
+        )
+
+        self.assertEqual(
+            failures,
+            [
+                "Criteria label=Missing : metric=avg_elapsed_ms : operator=<  : "
+                "threshold_value=22.00 was not used\n"
+            ],
+        )
         self.assertEqual(passes, [])
 
     def test_bucket_stats_format_parser_report_sections(self):

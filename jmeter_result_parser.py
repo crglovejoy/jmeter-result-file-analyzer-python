@@ -248,6 +248,7 @@ def get_overall_stats_list(
         )
 
     lines.append("\n\n")
+    threshold_fail_msg_list.extend(pass_fail_criteria_coll.find_unused_criteria_and_return_fail_str_list())
     return lines, threshold_fail_msg_list, threshold_pass_msg_list
 
 
@@ -384,7 +385,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "config_file",
         nargs="?",
-        default="config.toml",
-        help="TOML configuration file (default: config.toml)",
+        default="jmeter_result_parser_config.toml",
+        help="TOML configuration file (default: jmeter_result_parser_config.toml)",
     )
     main(parser.parse_args().config_file)
