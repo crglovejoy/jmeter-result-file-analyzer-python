@@ -3,7 +3,7 @@
 jmeter_stats_file = "html-report/statistics.json"
 
 pass_fail_criteria_json = '''{ "pass_fail_criteria_list": [
-    {"label": "Snoopy Request", "metric": "meanResTime", "operator": ">", "threshold_value": 280},
+    {"label": "Snoopy Request", "metric": "meanResTime", "operator": "<", "threshold_value": 280},
     {"label": "Lucy Request", "metric": "meanResTime", "operator": "<", "threshold_value": 288.22},
     {"label": "Linus Request", "metric": "meanResTime", "operator": "<", "threshold_value": 290.66},
     {"label": "Lucy Request", "metric": "pct2ResTime", "operator": "<", "threshold_value": 500.01}
